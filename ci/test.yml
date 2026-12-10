@@ -1,0 +1,32 @@
+# Every path on the synthetic example, on every push and pull request.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Poppler and Tesseract
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the stages
+        run: python -m pip install -e stages/lowpoly-trace && python -m pip install --no-deps -e stages/lowpoly-fold -e stages/lowpoly-unfold -e stages/papercraft-nester && python -m pip install matplotlib
+
+      - name: Paths on the example
+        run: make example traced checked reworked nested && test -s work/example/example-cutplan.svg
