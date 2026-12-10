@@ -1,0 +1,33 @@
+---
+title: "Reference"
+---
+
+## Make targets
+
+| Target | What it does |
+|---|---|
+| `traced`, `checked`, `reworked`, `nested`, `obj` | the paths, see the [Guide](usage.qmd) |
+| `trace` | lowpoly-trace: PDF to `<model>.svg` and the edge table |
+| `fold` | lowpoly-fold: fold the trace into `fold3d.json` and check every glue (`COLD=1` rebuilds from scratch) |
+| `view` | lowpoly-fold's 3D viewer on localhost |
+| `export-traced` | lowpoly-trace's export with the PDF's tabs |
+| `export` | the export with lowpoly-unfold's generated tabs and build order |
+| `assembly`, `headfit`, `recut` | lowpoly-unfold: build order, head fit, re-cut from the mesh |
+| `cutpath`, `nest` | papercraft-nester: cut order per sheet, packing with `INVENTORY=` |
+| `example` | copy lowpoly-trace's synthetic example to `work/example/` |
+| `test` | every stage's own `make check` |
+| `tools`, `install` | update the stages; install their Python packages |
+
+## Contracts
+
+- **Export:** `lowpoly-export/1`, see
+  [Export contract](https://hi-idn.github.io/lowpoly-trace/export-contract.html).
+- **Folded model:** `fold3d.json`, see the
+  [lowpoly-fold reference](https://hi-idn.github.io/lowpoly-fold/reference.html).
+
+## Docs
+
+Every site in the pipeline is built from its repository's `docs/` with one template
+(`docs-template/` here: look, footer, Pipeline menu). `make docs-sync` rewrites each stage's
+`docs/_quarto.yml` from its `docs/site.yml`; `sh docs/publish.sh` in a repository renders its
+site and pushes it to the `docs` branch.

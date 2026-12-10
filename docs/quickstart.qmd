@@ -1,0 +1,17 @@
+---
+title: "Quickstart"
+---
+
+```sh
+make example     # lowpoly-trace's synthetic example into work/example/
+make checked     # trace it, fold it in 3D, check every glue, export
+make view        # the folded model beside the pattern, on http://127.0.0.1:8000
+```
+
+The results are in `work/example/`: `example.svg` (the traced pattern, open it in Inkscape),
+`fold3d-glue.csv` (each glue and its gap in the folded model) and `example-export.svg` (the
+file for Cricut Design Space).
+
+For your own template, write a YAML manifest next to the PDF (see the
+[lowpoly-trace reference](https://hi-idn.github.io/lowpoly-trace/reference.html)) and run
+`make checked CONFIG=/path/to/data/<model>/<model>.yaml`.

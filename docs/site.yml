@@ -1,0 +1,17 @@
+title: lowpoly
+description: "Low poly papercraft in stages: trace a PDF, fold it in 3D, rework the template, nest the sheets."
+repo: lowpoly
+navbar:
+  - Home: index.qmd
+  - Install: install.qmd
+  - Quickstart: quickstart.qmd
+  - Guide: usage.qmd
+  - Reference: reference.qmd
+sidebar:
+  - index.qmd
+  - section: Getting started
+    contents: [install.qmd, quickstart.qmd]
+  - section: Guide
+    contents: [usage.qmd]
+  - section: Reference
+    contents: [reference.qmd]
