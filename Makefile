@@ -94,3 +94,14 @@ install:
 
 clean:
 	rm -rf work
+
+# Docs: one template (docs-template/) for every site in the pipeline.
+#   make docs-sync   rewrite each stage's docs/_quarto.yml from its docs/site.yml, with the shared
+#                    look, footer and Pipeline menu (commit the result in each stage)
+#   make docs        render this site and publish it to the docs branch
+.PHONY: docs-sync docs
+docs-sync:
+	$(PYTHON) docs-template/site.py docs $(foreach s,$(TRACE) $(FOLD) $(UNFOLD),$(if $(wildcard $(s)/docs/site.yml),$(s)/docs))
+
+docs:
+	sh docs/publish.sh

@@ -1,0 +1,29 @@
+---
+title: "lowpoly"
+subtitle: "Low poly papercraft in stages"
+---
+
+A low poly papercraft model goes through four stages. Each stage is its own repository and
+Python package, and the stages talk only through files with a fixed format. That lets you choose
+a path: use one stage on its own, or chain them with this umbrella's Makefile.
+
+| Stage | Takes | Gives | Docs |
+|---|---|---|---|
+| **trace** | PDF template | traced SVG, edge table, check page, Cricut export | [lowpoly-trace](https://hi-idn.github.io/lowpoly-trace/) |
+| **fold** | traced SVG | 3D model (`fold3d.json`, OBJ), every glue checked, 3D viewer | [lowpoly-fold](https://hi-idn.github.io/lowpoly-fold/) |
+| **unfold** | 3D model | generated glue tabs, build order, head fit, re-cut pieces | [lowpoly-unfold](https://hi-idn.github.io/lowpoly-unfold/) |
+| **nest** | Cricut export | packed sheets, cut / score / draw order per sheet | [papercraft-nester](https://tungufoss.github.io/papercraft-nester/) |
+
+## Paths
+
+```{=html}
+<pre class="sourceCode">
+traced    PDF ─▶ trace ─────────────────────────────▶ export           the PDF's own tabs
+checked   PDF ─▶ trace ─▶ fold (glue check) ─────────▶ export           the trace checked in 3D
+reworked  PDF ─▶ trace ─▶ fold ─▶ unfold (tabs, order) ─▶ export
+nested    reworked ─▶ nest (cut order; packing)
+obj       OBJ ─▶ template PDF ─▶ any path above
+</pre>
+```
+
+Each path is one `make` target; see the [Guide](usage.qmd).

@@ -1,0 +1,31 @@
+---
+title: "Guide"
+---
+
+## Paths
+
+| Target | Stages | Use it for |
+|---|---|---|
+| `make traced` | trace, export (PDF tabs) | a quick vector copy of a template |
+| `make checked` | trace, fold, export (PDF tabs) | a trace you can trust: every glue closed in 3D |
+| `make reworked` | trace, fold, unfold (build order), export with generated tabs | a template that is easier to build: wider tabs, glue order |
+| `make nested` | reworked, then the cut order per sheet | cutting on a Cricut; add `INVENTORY=inventory.json` to pack fresh sheets |
+| `make obj OBJ=model.obj` | OBJ to a template PDF and a flawed copy | starting from your own low poly model |
+
+Every target takes `CONFIG=path/<model>.yaml`; outputs go next to the YAML.
+
+## Single stages
+
+`trace`, `fold`, `view`, `export-traced`, `export`, `assembly`, `headfit`, `recut`
+(`MATERIAL=` or `PIECES=`), `cutpath`, `nest`. Each calls the stage's own Makefile, so the
+stage docs describe the options.
+
+## Files between the stages
+
+| File | Written by | Read by |
+|---|---|---|
+| `<model>.svg`, `edge-numbers.csv` | trace | fold, export |
+| `fold3d.json`, `fold3d.obj` | fold | unfold, export, viewer |
+| `fold3d-moves.csv` | fold | trace (corner fixes on the next build) |
+| `assembly.json` | unfold | export (build order), viewer |
+| `<model>-export.svg` (`lowpoly-export/1`) | export | nest |

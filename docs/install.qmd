@@ -1,0 +1,21 @@
+---
+title: "Install"
+---
+
+```sh
+git clone --recursive https://github.com/HI-IDN/lowpoly.git
+cd lowpoly
+make install
+```
+
+`make install` installs the Python package of every stage in `stages/` (lowpoly-trace,
+lowpoly-fold, lowpoly-unfold, papercraft-nester) in editable mode. Python 3.10 or newer.
+Poppler (`pdftoppm`) and Tesseract come from the operating system:
+
+| OS | Command |
+|---|---|
+| Debian, Ubuntu | `sudo apt install poppler-utils tesseract-ocr` |
+| macOS | `brew install poppler tesseract` |
+| Windows | Poppler and Tesseract installers, both on `PATH` |
+
+`make tools` updates every stage to its newest `main`.
