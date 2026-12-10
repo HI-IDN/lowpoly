@@ -1,0 +1,16 @@
+[submodule "stages/lowpoly-trace"]
+	path = stages/lowpoly-trace
+	url = https://github.com/HI-IDN/lowpoly-trace.git
+	branch = main
+[submodule "stages/lowpoly-fold"]
+	path = stages/lowpoly-fold
+	url = https://github.com/HI-IDN/lowpoly-fold.git
+	branch = main
+[submodule "stages/lowpoly-unfold"]
+	path = stages/lowpoly-unfold
+	url = https://github.com/HI-IDN/lowpoly-unfold.git
+	branch = main
+[submodule "stages/papercraft-nester"]
+	path = stages/papercraft-nester
+	url = https://github.com/tungufoss/papercraft-nester.git
+	branch = main
