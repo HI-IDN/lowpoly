@@ -1,0 +1,144 @@
+[
+  {
+    "objectID": "install.html",
+    "href": "install.html",
+    "title": "Install",
+    "section": "",
+    "text": "git clone --recursive https://github.com/HI-IDN/lowpoly.git\ncd lowpoly\nmake install\nmake install installs the Python package of every stage in stages/ (lowpoly-trace, lowpoly-fold, lowpoly-unfold, papercraft-nester) in editable mode. Python 3.10 or newer. Poppler (pdftoppm) and Tesseract come from the operating system:\n\n\n\nOS\nCommand\n\n\n\n\nDebian, Ubuntu\nsudo apt install poppler-utils tesseract-ocr\n\n\nmacOS\nbrew install poppler tesseract\n\n\nWindows\nPoppler and Tesseract installers, both on PATH\n\n\n\nmake tools updates every stage to its newest main.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Install"
+    ]
+  },
+  {
+    "objectID": "quickstart.html",
+    "href": "quickstart.html",
+    "title": "Quickstart",
+    "section": "",
+    "text": "make example     # lowpoly-trace's synthetic example into work/example/\nmake checked     # trace it, fold it in 3D, check every glue, export\nmake view        # the folded model beside the pattern, on http://127.0.0.1:8000\nThe results are in work/example/: example.svg (the traced pattern, open it in Inkscape), fold3d-glue.csv (each glue and its gap in the folded model) and example-export.svg (the file for Cricut Design Space).\nFor your own template, write a YAML manifest next to the PDF (see the lowpoly-trace reference) and run make checked CONFIG=/path/to/data/&lt;model&gt;/&lt;model&gt;.yaml.",
+    "crumbs": [
+      "Home",
+      "Getting started",
+      "Quickstart"
+    ]
+  },
+  {
+    "objectID": "reference.html",
+    "href": "reference.html",
+    "title": "Reference",
+    "section": "",
+    "text": "Target\nWhat it does\n\n\n\n\ntraced, checked, reworked, nested, obj\nthe paths, see the Guide\n\n\ntrace\nlowpoly-trace: PDF to &lt;model&gt;.svg and the edge table\n\n\nfold\nlowpoly-fold: fold the trace into fold3d.json and check every glue (COLD=1 rebuilds from scratch)\n\n\nview\nlowpoly-fold’s 3D viewer on localhost\n\n\nexport-traced\nlowpoly-trace’s export with the PDF’s tabs\n\n\nexport\nthe export with lowpoly-unfold’s generated tabs and build order\n\n\nassembly, headfit, recut\nlowpoly-unfold: build order, head fit, re-cut from the mesh\n\n\ncutpath, nest\npapercraft-nester: cut order per sheet, packing with INVENTORY=\n\n\nexample\ncopy lowpoly-trace’s synthetic example to work/example/\n\n\ntest\nevery stage’s own make check\n\n\ntools, install\nupdate the stages; install their Python packages",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#make-targets",
+    "href": "reference.html#make-targets",
+    "title": "Reference",
+    "section": "",
+    "text": "Target\nWhat it does\n\n\n\n\ntraced, checked, reworked, nested, obj\nthe paths, see the Guide\n\n\ntrace\nlowpoly-trace: PDF to &lt;model&gt;.svg and the edge table\n\n\nfold\nlowpoly-fold: fold the trace into fold3d.json and check every glue (COLD=1 rebuilds from scratch)\n\n\nview\nlowpoly-fold’s 3D viewer on localhost\n\n\nexport-traced\nlowpoly-trace’s export with the PDF’s tabs\n\n\nexport\nthe export with lowpoly-unfold’s generated tabs and build order\n\n\nassembly, headfit, recut\nlowpoly-unfold: build order, head fit, re-cut from the mesh\n\n\ncutpath, nest\npapercraft-nester: cut order per sheet, packing with INVENTORY=\n\n\nexample\ncopy lowpoly-trace’s synthetic example to work/example/\n\n\ntest\nevery stage’s own make check\n\n\ntools, install\nupdate the stages; install their Python packages",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#contracts",
+    "href": "reference.html#contracts",
+    "title": "Reference",
+    "section": "Contracts",
+    "text": "Contracts\n\nExport: lowpoly-export/1, see Export contract.\nFolded model: fold3d.json, see the lowpoly-fold reference.",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference.html#docs",
+    "href": "reference.html#docs",
+    "title": "Reference",
+    "section": "Docs",
+    "text": "Docs\nEvery site in the pipeline is built from its repository’s docs/ with one template (docs-template/ here: look, footer, Pipeline menu). make docs-sync rewrites each stage’s docs/_quarto.yml from its docs/site.yml; sh docs/publish.sh in a repository renders its site and pushes it to the docs branch.",
+    "crumbs": [
+      "Home",
+      "Reference",
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "usage.html",
+    "href": "usage.html",
+    "title": "Guide",
+    "section": "",
+    "text": "Target\nStages\nUse it for\n\n\n\n\nmake traced\ntrace, export (PDF tabs)\na quick vector copy of a template\n\n\nmake checked\ntrace, fold, export (PDF tabs)\na trace you can trust: every glue closed in 3D\n\n\nmake reworked\ntrace, fold, unfold (build order), export with generated tabs\na template that is easier to build: wider tabs, glue order\n\n\nmake nested\nreworked, then the cut order per sheet\ncutting on a Cricut; add INVENTORY=inventory.json to pack fresh sheets\n\n\nmake obj OBJ=model.obj\nOBJ to a template PDF and a flawed copy\nstarting from your own low poly model\n\n\n\nEvery target takes CONFIG=path/&lt;model&gt;.yaml; outputs go next to the YAML.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#paths",
+    "href": "usage.html#paths",
+    "title": "Guide",
+    "section": "",
+    "text": "Target\nStages\nUse it for\n\n\n\n\nmake traced\ntrace, export (PDF tabs)\na quick vector copy of a template\n\n\nmake checked\ntrace, fold, export (PDF tabs)\na trace you can trust: every glue closed in 3D\n\n\nmake reworked\ntrace, fold, unfold (build order), export with generated tabs\na template that is easier to build: wider tabs, glue order\n\n\nmake nested\nreworked, then the cut order per sheet\ncutting on a Cricut; add INVENTORY=inventory.json to pack fresh sheets\n\n\nmake obj OBJ=model.obj\nOBJ to a template PDF and a flawed copy\nstarting from your own low poly model\n\n\n\nEvery target takes CONFIG=path/&lt;model&gt;.yaml; outputs go next to the YAML.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#single-stages",
+    "href": "usage.html#single-stages",
+    "title": "Guide",
+    "section": "Single stages",
+    "text": "Single stages\ntrace, fold, view, export-traced, export, assembly, headfit, recut (MATERIAL= or PIECES=), cutpath, nest. Each calls the stage’s own Makefile, so the stage docs describe the options.",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "usage.html#files-between-the-stages",
+    "href": "usage.html#files-between-the-stages",
+    "title": "Guide",
+    "section": "Files between the stages",
+    "text": "Files between the stages\n\n\n\nFile\nWritten by\nRead by\n\n\n\n\n&lt;model&gt;.svg, edge-numbers.csv\ntrace\nfold, export\n\n\nfold3d.json, fold3d.obj\nfold\nunfold, export, viewer\n\n\nfold3d-moves.csv\nfold\ntrace (corner fixes on the next build)\n\n\nassembly.json\nunfold\nexport (build order), viewer\n\n\n&lt;model&gt;-export.svg (lowpoly-export/1)\nexport\nnest",
+    "crumbs": [
+      "Home",
+      "Guide",
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "lowpoly",
+    "section": "",
+    "text": "A low poly papercraft model goes through four stages. Each stage is its own repository and Python package, and the stages talk only through files with a fixed format. That lets you choose a path: use one stage on its own, or chain them with this umbrella’s Makefile.",
+    "crumbs": [
+      "Home",
+      "lowpoly"
+    ]
+  },
+  {
+    "objectID": "index.html#paths",
+    "href": "index.html#paths",
+    "title": "lowpoly",
+    "section": "Paths",
+    "text": "Paths\ntraced    PDF ─▶ trace ─────────────────────────────▶ export           the PDF's own tabs\nchecked   PDF ─▶ trace ─▶ fold (glue check) ─────────▶ export           the trace checked in 3D\nreworked  PDF ─▶ trace ─▶ fold ─▶ unfold (tabs, order) ─▶ export\nnested    reworked ─▶ nest (cut order; packing)\nobj       OBJ ─▶ template PDF ─▶ any path above\n\nEach path is one make target; see the Guide.",
+    "crumbs": [
+      "Home",
+      "lowpoly"
+    ]
+  }
+]
