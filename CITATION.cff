@@ -1,0 +1,39 @@
+# Citation metadata (https://citation-file-format.github.io/). GitHub shows it as "Cite this repository".
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "lowpoly"
+abstract: >-
+  Modular low poly papercraft pipeline: a PDF template is traced, folded into a 3D model to
+  check every glue pair, re-cut and nested for cutting. Each stage is its own repository.
+authors:
+  - given-names: "Helga"
+    family-names: "Ingimundardóttir"
+license: MIT
+repository-code: "https://github.com/HI-IDN/lowpoly"
+keywords:
+  - papercraft
+  - low-poly
+  - pipeline
+  - vectorization
+  - unfolding
+  - cricut
+references:
+  - type: software
+    title: "lowpoly-trace"
+    repository-code: "https://github.com/HI-IDN/lowpoly-trace"
+    authors:
+      - given-names: "Helga"
+        family-names: "Ingimundardóttir"
+  - type: software
+    title: "lowpoly-fold"
+    repository-code: "https://github.com/HI-IDN/lowpoly-fold"
+    authors:
+      - given-names: "Helga"
+        family-names: "Ingimundardóttir"
+  - type: software
+    title: "lowpoly-unfold"
+    repository-code: "https://github.com/HI-IDN/lowpoly-unfold"
+    authors:
+      - given-names: "Helga"
+        family-names: "Ingimundardóttir"
