@@ -1,6 +1,7 @@
 ---
 title: "lowpoly"
 subtitle: "Low poly papercraft in stages"
+css: styles/paths.css
 ---
 
 A low poly papercraft model goes through four stages. Each stage is its own repository and
@@ -17,13 +18,33 @@ a path: use one stage on its own, or chain them with this umbrella's Makefile.
 ## Paths
 
 ```{=html}
-<pre class="sourceCode">
-traced    PDF ─▶ trace ─────────────────────────────▶ export           the PDF's own tabs
-checked   PDF ─▶ trace ─▶ fold (glue check) ─────────▶ export           the trace checked in 3D
-reworked  PDF ─▶ trace ─▶ fold ─▶ unfold (tabs, order) ─▶ export
-nested    reworked ─▶ nest (cut order; packing)
-obj       OBJ ─▶ template PDF ─▶ any path above
-</pre>
+<div class="path-cards">
+<div class="path-card" style="--path:#2DD2C0">
+<h3>traced</h3><span class="make">make traced</span>
+<div class="path-flow"><span class="chip io">PDF</span><span class="arrow">→</span><span class="chip trace">trace</span><span class="arrow">→</span><span class="chip io">export</span></div>
+<p>Keeps the PDF's own tabs.</p>
+</div>
+<div class="path-card" style="--path:#FAC55B">
+<h3>checked</h3><span class="make">make checked</span>
+<div class="path-flow"><span class="chip io">PDF</span><span class="arrow">→</span><span class="chip trace">trace</span><span class="arrow">→</span><span class="chip fold">fold <small>glue check</small></span><span class="arrow">→</span><span class="chip io">export</span></div>
+<p>The trace, checked in 3D.</p>
+</div>
+<div class="path-card" style="--path:#FFA05F">
+<h3>reworked</h3><span class="make">make reworked</span>
+<div class="path-flow"><span class="chip io">PDF</span><span class="arrow">→</span><span class="chip trace">trace</span><span class="arrow">→</span><span class="chip fold">fold</span><span class="arrow">→</span><span class="chip unfold">unfold <small>tabs, order</small></span><span class="arrow">→</span><span class="chip io">export</span></div>
+<p>Generated glue tabs and a build order: a template that is easier to build.</p>
+</div>
+<div class="path-card" style="--path:#FC8484">
+<h3>nested</h3><span class="make">make nested</span>
+<div class="path-flow"><span class="chip path">reworked</span><span class="arrow">→</span><span class="chip nest">nest <small>cut order; packing</small></span></div>
+<p>Cut order per sheet; add an inventory to pack fresh sheets.</p>
+</div>
+<div class="path-card" style="--path:#10099F">
+<h3>obj</h3><span class="make">make obj</span>
+<div class="path-flow"><span class="chip io">OBJ</span><span class="arrow">→</span><span class="chip io">template PDF</span><span class="arrow">→</span><span class="chip path">any path above</span></div>
+<p>Start from a 3D model instead of a PDF.</p>
+</div>
+</div>
 ```
 
 Each path is one `make` target; see the [Guide](usage.qmd).

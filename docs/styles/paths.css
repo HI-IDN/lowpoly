@@ -1,0 +1,20 @@
+/* Path cards on the landing page: one card per `make` path, stages as coloured chips. */
+.path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 1rem; margin: 1.25rem 0 1.5rem; }
+.path-card { background: #fff; border: 1px solid #e3e3e3; border-left: 6px solid var(--path, #10099F);
+  padding: .9rem 1rem .8rem; box-shadow: 0 1px 3px rgba(38,38,38,.08); }
+.path-card h3 { margin: 0 0 .15rem; font-size: 1.15rem; color: #10099F; border: 0; }
+.path-card .make { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem;
+  color: #d61f69; }
+.path-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .25rem; margin: .65rem 0; }
+.path-flow .chip { display: inline-block; padding: .15rem .55rem; font-size: .85rem; font-weight: 600;
+  background: #EEEEEE; color: #262626; border: 1px solid rgba(38,38,38,.15); white-space: nowrap; }
+.path-flow .chip small { font-weight: 400; opacity: .8; }
+.path-flow .arrow { color: #10099F; font-weight: 700; }
+.chip.io { background: #fff; border-style: dashed; }
+.chip.trace  { background: #2DD2C0; }
+.chip.fold   { background: #FAC55B; }
+.chip.unfold { background: #FFA05F; }
+.chip.nest   { background: #FC8484; }
+.chip.path   { background: #10099F; color: #fff; }
+.path-card p { margin: 0; font-size: .92rem; }
