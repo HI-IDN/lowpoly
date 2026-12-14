@@ -135,7 +135,7 @@
     "href": "index.html#paths",
     "title": "lowpoly",
     "section": "Paths",
-    "text": "Paths\ntraced    PDF ─▶ trace ─────────────────────────────▶ export           the PDF's own tabs\nchecked   PDF ─▶ trace ─▶ fold (glue check) ─────────▶ export           the trace checked in 3D\nreworked  PDF ─▶ trace ─▶ fold ─▶ unfold (tabs, order) ─▶ export\nnested    reworked ─▶ nest (cut order; packing)\nobj       OBJ ─▶ template PDF ─▶ any path above\n\nEach path is one make target; see the Guide.",
+    "text": "Paths\n\n\ntracedmake traced\nPDF→trace→export\nKeeps the PDF's own tabs.\n\n\ncheckedmake checked\nPDF→trace→fold glue check→export\nThe trace, checked in 3D.\n\n\nreworkedmake reworked\nPDF→trace→fold→unfold tabs, order→export\nGenerated glue tabs and a build order: a template that is easier to build.\n\n\nnestedmake nested\nreworked→nest cut order; packing\nCut order per sheet; add an inventory to pack fresh sheets.\n\n\nobjmake obj\nOBJ→template PDF→any path above\nStart from a 3D model instead of a PDF.\n\n\nEach path is one make target; see the Guide.",
     "crumbs": [
       "Home",
       "lowpoly"
